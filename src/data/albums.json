@@ -8,7 +8,8 @@
 			"title": "The Goldberg Variations in VRWT, spring-tuned toward the 7-limit diamond",
 			"date": "2026-11-20",
 			"tuning": "just",
-			"blurb": "Victorian Rational Well Temperament as the starting point, with each note pulled toward the 7-limit tonality diamond as far as the lines allow (spring_tuning.py --diamond 7 --harmony 32)."
+			"blurb": "Victorian Rational Well Temperament as the starting point, with each note pulled toward the 7-limit tonality diamond as far as the lines allow (spring_tuning.py --diamond 7 --harmony 32).",
+			"hideTuning": true
 		},
 		{
 			"id": "Goldberg-Variations",
@@ -16,7 +17,8 @@
 			"title": "A piano render of the Goldberg Variations tuned to Victorian Rational Well Temperament",
 			"date": "2026-11-19",
 			"tuning": "just",
-			"blurb": "Goldberg Variations in Victorian Rational Well Temperament, performed on Prent's Microtonal Slide Bösendorfer."
+			"blurb": "Goldberg Variations in Victorian Rational Well Temperament, performed on Prent's Microtonal Slide Bösendorfer.",
+			"hideTuning": true
 		},
 		{ 
 			"id": "Di-367-378-ap-2",

@@ -29,6 +29,7 @@
 			"date": "2026-11-20",
 			"tuning": "just",
 			"blurb": "Victorian Rational Well Temperament as the starting point, with each note pulled toward the 7-limit tonality diamond as far as the lines allow (spring_tuning.py --diamond 7 --harmony 32).",
+			"hideTuning": true,
 			"trackCount": 33,
 			"tracks": [
 				{
@@ -435,6 +436,7 @@
 			"date": "2026-11-19",
 			"tuning": "just",
 			"blurb": "Goldberg Variations in Victorian Rational Well Temperament, performed on Prent's Microtonal Slide Bösendorfer.",
+			"hideTuning": true,
 			"trackCount": 32,
 			"tracks": [
 				{

@@ -22,6 +22,9 @@ export interface Album {
 	tuning: string;
 	blurb: string;
 	featured?: boolean;
+	/** Set in albums.json to drop the tuning heading from the album page —
+	 *  for works that sit in a tuning's section but are not in that tuning. */
+	hideTuning?: boolean;
 	trackCount: number;
 	tracks: ChoraleTrack[];
 }

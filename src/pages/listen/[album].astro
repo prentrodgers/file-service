@@ -47,9 +47,13 @@ const totalTime = `${Math.floor(totalSeconds / 60)}:${String(totalSeconds % 60).
 		<main>
 			<p class="back"><a href="/listen/">&larr; All albums</a></p>
 			<h1>{album.title}</h1>
-			<p class="tuning">
-				<strong>{tuning.label}</strong> — {tuning.description}
-			</p>
+			{
+				!album.hideTuning && (
+					<p class="tuning">
+						<strong>{tuning.label}</strong> — {tuning.description}
+					</p>
+				)
+			}
 			{album.blurb && <p class="blurb">{album.blurb}</p>}
 
 			<dl class="facts">
