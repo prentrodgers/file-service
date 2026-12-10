@@ -10,10 +10,17 @@ interface Props {
 const { tracks } = Astro.props;
 ---
 
-<ol class="tracks">
+<p class="play-all-bar">
+	<button type="button" class="play-all" data-play-all>
+		Play all
+	</button>
+	<span class="now-playing" data-now-playing aria-live="polite" />
+</p>
+
+<ol class="tracks" data-tracks>
 	{
 		tracks.map((track) => (
-			<li class="track">
+			<li class="track" data-label={`BWV ${track.bwv} ${track.title}`}>
 				<div class="track-head">
 					<h3>
 						<span class="bwv">BWV {track.bwv}</span>
@@ -35,7 +42,113 @@ const { tracks } = Astro.props;
 	}
 </ol>
 
+<script>
+	// Play-all: one track at a time, and once "Play all" has been pressed each
+	// track hands off to the next when it ends. The native controls keep
+	// working; starting any track by hand just moves the queue to that point.
+	const button = document.querySelector<HTMLButtonElement>("[data-play-all]");
+	const status = document.querySelector<HTMLElement>("[data-now-playing]");
+	const audios = [
+		...document.querySelectorAll<HTMLAudioElement>("[data-tracks] audio"),
+	];
+
+	if (button && audios.length > 0) {
+		let current: HTMLAudioElement | null = null;
+		let continuous = false;
+
+		const row = (a: HTMLAudioElement) => a.closest<HTMLElement>(".track");
+
+		const update = () => {
+			const playing = current !== null && !current.paused;
+			const resumable =
+				current !== null && current.paused && current.currentTime > 0;
+			button.textContent = playing ? "Pause" : resumable ? "Resume" : "Play all";
+			for (const a of audios) {
+				row(a)?.classList.toggle("playing", a === current);
+			}
+			if (status) {
+				status.textContent = current
+					? `${audios.indexOf(current) + 1} of ${audios.length} · ${row(current)?.dataset.label ?? ""}`
+					: "";
+			}
+		};
+
+		const start = (a: HTMLAudioElement) => {
+			// A track that fails to start (network, autoplay policy) just
+			// leaves the button in its "Play all" / "Resume" state.
+			a.play().catch(update);
+		};
+
+		const advance = (from: HTMLAudioElement) => {
+			const next = audios[audios.indexOf(from) + 1];
+			if (continuous && next) {
+				next.currentTime = 0;
+				start(next);
+				row(next)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+			} else {
+				continuous = false;
+				current = null;
+				update();
+			}
+		};
+
+		for (const a of audios) {
+			a.addEventListener("play", () => {
+				for (const other of audios) {
+					if (other !== a) other.pause();
+				}
+				current = a;
+				update();
+			});
+			a.addEventListener("pause", update);
+			a.addEventListener("ended", () => advance(a));
+			// Skip a track that will not load rather than stalling the queue.
+			a.addEventListener("error", () => {
+				if (a === current) advance(a);
+			});
+		}
+
+		button.addEventListener("click", () => {
+			if (current && !current.paused) {
+				current.pause();
+				return;
+			}
+			continuous = true;
+			start(current && !current.ended ? current : audios[0]);
+		});
+	}
+</script>
+
 <style>
+	.play-all-bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5em 1em;
+		margin: 0 0 1.25em 0;
+	}
+	.play-all {
+		font: inherit;
+		font-weight: 700;
+		min-width: 6.5em;
+		padding: 0.45em 1.1em;
+		border: 1px solid var(--accent);
+		border-radius: 999px;
+		background: var(--accent);
+		color: #fff;
+		cursor: pointer;
+	}
+	.play-all:hover {
+		filter: brightness(1.1);
+	}
+	.now-playing {
+		font-size: 0.8em;
+		color: rgb(var(--gray));
+	}
+	.track.playing {
+		border-left: 3px solid var(--accent);
+		padding-left: 0.9em;
+	}
 	.tracks {
 		list-style: none;
 		margin: 0;
