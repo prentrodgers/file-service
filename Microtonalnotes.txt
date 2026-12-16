@@ -333,7 +333,7 @@ ___________________-
 9/13/26 Publish another album
         0. npm install # this should probably belong in the bootc image. 
         0. npx wrangler login
-        0. auth is automatic: Or should be...
+        The auth is automatic: It opens a web site and follow the prompts to enable connection.
         CLOUDFLARE_API_TOKEN set in ~/.bashrc.d/cloudflare 
         The token is in 1Password as "fs7 r2 album uploads"
 
@@ -356,8 +356,10 @@ _________________________________
     0.  npm install 
     npx wrangler whoami  # confirm you're logged in
 
-    ./scripts/publish-album.sh ~/Dropbox/Uploads/goldberg
-    
+    ./scripts/publish-album.sh ~/Dropbox/Uploads/goldberg-vrwt-spring-adjusted
+
+Then Edit src/data/albums.json (today claude did that for me.)
+
     git add scripts/build-catalog.mjs src/lib/chorale.ts src/components/TrackList.astro \
     "src/pages/listen/[album].astro" src/data/catalog.json src/data/albums.json Microtonalnotes.txt
     
@@ -366,3 +368,59 @@ _________________________________
     eval $(op signin)
     
     git push origin main
+
+___________________
+11/20/26 Post /home/prent/Dropbox/Uploads/goldberg-vrwt-spring-adjusted
+    Done. Next task:
+    _________________
+    For file-service, make a playlist to play every mp3 in order on the listen pages for each set. And a download that zips them all together with a playlist at the bottom of the page.
+
+    And make a separate page for spring adjusted VRWT tuning. Great for preludes and fugues and Goldberg, and maybe the Art of the Fugue. Next task.
+
+
+_________________
+12/10/26 Make a play all button on pages in Microtonalnotes.net 
+    I asked claude and he did it on fs1 while at the Lexus dealership.
+        I added a "Play all" button to the album pages. The site builds cleanly and the button and script are in the generated pages, but I haven't clicked through it in a browser, and it is not deployed.
+
+        The change is all in TrackList.astro, so every /listen/<album>/ page gets it:
+
+        Play all starts the first track, and each track hands off to the next when it ends, stopping after the last one.
+        Pause / Resume: the same button becomes "Pause" while something is playing and "Resume" when paused.
+        Now playing: a line next to the button shows e.g. "3 of 12 · BWV 255 …", and the current track gets an accent bar on its left and scrolls into view when the queue advances.
+        One at a time: starting any track by hand pauses the others, and if Play all is on, the queue carries on from that track.
+        Broken tracks: a track that fails to load is skipped, so the queue doesn't stall.
+        Tracks still load only when played, so the page stays light.
+
+        Playing a single track by hand without pressing Play all does not auto-advance. If you'd rather every track always rolls into the next, that's a one-line change.
+
+        To try it, run 
+            npm run dev 
+        and open any album page
+
+    It works great, and I also asked him to purge the reference to One-footed-bride-tuning on the Goldberg page. 
+
+    Next up: 
+    
+    The chorale preludes from Dropbox/Uploads/Dm-342-353 
+    I haven't run those yet. 
+
+___________________
+12/16/26 The Well Tempered Clavier 
+    from Dropbox/Uploads/WTC-vrwt
+
+        0. npx wrangler login
+        The auth is automatic: It opens a web site and follow the prompts to enable connection.
+        CLOUDFLARE_API_TOKEN set in ~/.bashrc.d/cloudflare 
+        The token is in 1Password as "fs7 r2 album uploads"
+
+        1.  ./scripts/publish-album.sh ~/Dropbox/Uploads/WTC-vrwt
+        2.  Edit src/data/albums.json
+        3.  ./scripts/build-catalog.mjs
+        4.  git add src/data/catalog.json src/data/albums.json Microtonalnotes.txt && git commit
+        5.  eval $(op signin)
+        6.  git push origin main
+        7.  ssh fs7 
+            cd Repos/One-footed-bride-tuning/
+            mamba activate csound
+            python daily_chorale_tweet.py --dry-run

@@ -62,9 +62,56 @@ const GOLDBERG_CANONS = {
 	27: "Canone alla Nona",
 };
 
+// Keys of the Well-Tempered Clavier, in order; both books use the same 24.
+const WTC_KEYS = [
+	"C major",
+	"C minor",
+	"C-sharp major",
+	"C-sharp minor",
+	"D major",
+	"D minor",
+	"E-flat major",
+	"E-flat minor",
+	"E major",
+	"E minor",
+	"F major",
+	"F minor",
+	"F-sharp major",
+	"F-sharp minor",
+	"G major",
+	"G minor",
+	"A-flat major",
+	"G-sharp minor",
+	"A major",
+	"A minor",
+	"B-flat major",
+	"B-flat minor",
+	"B major",
+	"B minor",
+];
+
+// Well-Tempered Clavier: b846pa_vrwt_... is a prelude, b846fa_vrwt_... its
+// fugue; the last letter is the take. Book I is BWV 846-869, Book II 870-893. Mirrors
+// wtcMovement() in src/lib/chorale.ts.
+function wtcMovement(bwv, token) {
+	const n = Number(bwv);
+	const m = /^([pf])[a-z]?$/.exec(token);
+	if (!m || n < 846 || n > 893) return null;
+	const i = (n - 846) % 24;
+	const fugue = m[1] === "f";
+	// No. 8 is notated in D-sharp minor, except the Book I prelude.
+	const key = i === 7 && (fugue || n >= 870) ? "D-sharp minor" : WTC_KEYS[i];
+	return {
+		title: `${fugue ? "Fugue" : "Prelude"} No. ${i + 1} in ${key}`,
+		order: fugue ? 1 : 0,
+	};
+}
+
 // Title and running order for a movement token. Mirrors movementOf() in
 // src/lib/chorale.ts.
 function movementOf(bwv, token) {
+	const wtc = wtcMovement(bwv, token);
+	if (wtc) return wtc;
 	const m = /^(\d+)([a-z]?)$/.exec(token);
 	if (bwv === "988") {
 		if (token === "aa") return { title: "Aria", order: 0 };

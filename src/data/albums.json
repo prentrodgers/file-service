@@ -3,6 +3,15 @@
 	"_order": "Key order in `tunings` drives section order on /listen. Albums are sorted by date, newest first, within each section.",
 	"albums": [
 		{
+			"id": "Well-Tempered-Clavier",
+			"dir": "WTC-vrwt",
+			"title": "The Well Tempered Clavier in Victorian Rational Well Temperament",
+			"date": "2026-12-16",
+			"tuning": "vrwt",
+			"blurb": "Victorian Rational Well Temperament as notated by George Secor.",
+			"hideTuning": true
+		},
+		{
 			"id": "Goldberg-VRWT-spring-adjusted",
 			"dir": "goldberg-vrwt-spring-adjusted",
 			"title": "The Goldberg Variations in VRWT, spring-tuned toward the 7-limit diamond",
@@ -208,6 +217,11 @@
 		}
 	],
 	"tunings": {
+		"vrwt": {
+	"label": "Victorian Rational Well Temperament",
+	"short": "VRWT",
+	"description": "A well temperament as notated by George Secor. Every key is usable, and each keeps its own character."
+		},
 		"just": {
 			"label": "One Footed Bride Tuning",
 			"short": "OFB",
